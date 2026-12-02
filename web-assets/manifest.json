@@ -608,68 +608,68 @@
     "bytes": 119456
   },
   {
-    "thumbnail": "assets/images/kimgordon-album-1.webp",
-    "source": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0a/3d/56/0a3d5627-c6e4-cc2a-e64f-0058a0791454/191401219877.png/1600x1600bb.jpg",
+    "thumbnail": "assets/images/gonggonggong-album-1.webp",
+    "source": "https://f4.bcbits.com/img/a3096818128_5.jpg",
     "kind": "album",
-    "name": "Kim Gordon — PLAY ME",
-    "large": "assets/large/kimgordon-album-1.webp",
+    "name": "Gong Gong Gong — Phantom Rhythm 幽靈節奏",
+    "large": "assets/large/gonggonggong-album-1.webp",
     "dimensions": [
-      1600,
-      1600
+      700,
+      700
     ],
     "sourceDimensions": [
-      1600,
-      1600
+      700,
+      700
     ],
-    "bytes": 391074
+    "bytes": 35314
   },
   {
-    "thumbnail": "assets/images/kimgordon-album-2.webp",
-    "source": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/09/66/4a/09664ac6-1382-2c23-7d4d-6cc37ae7ecea/191401202978.png/1600x1600bb.jpg",
+    "thumbnail": "assets/images/gonggonggong-album-2.webp",
+    "source": "https://f4.bcbits.com/img/a2125823807_5.jpg",
     "kind": "album",
-    "name": "Kim Gordon — The Collective",
-    "large": "assets/large/kimgordon-album-2.webp",
+    "name": "Gong Gong Gong — Mongkok Duel 旺角龍虎鬥",
+    "large": "assets/large/gonggonggong-album-2.webp",
     "dimensions": [
-      1600,
-      1600
+      700,
+      700
     ],
     "sourceDimensions": [
-      1600,
-      1600
+      700,
+      700
     ],
-    "bytes": 167038
+    "bytes": 113592
   },
   {
-    "thumbnail": "assets/images/kimgordon-album-3.webp",
-    "source": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7f/5c/30/7f5c3087-03ba-2a9f-c428-0daaeaa66351/744861137955.png/1600x1600bb.jpg",
+    "thumbnail": "assets/images/gonggonggong-album-3.webp",
+    "source": "https://f4.bcbits.com/img/a3602209809_5.jpg",
     "kind": "album",
-    "name": "Kim Gordon — No Home Record",
-    "large": "assets/large/kimgordon-album-3.webp",
+    "name": "Gong Gong Gong — Phantom Rhythm Remixed 幽靈節奏",
+    "large": "assets/large/gonggonggong-album-3.webp",
     "dimensions": [
-      1600,
-      1600
+      700,
+      700
     ],
     "sourceDimensions": [
-      1600,
-      1600
+      700,
+      700
     ],
-    "bytes": 155110
+    "bytes": 47568
   },
   {
-    "thumbnail": "assets/images/kimgordon-avatar.webp",
-    "source": "https://images.squarespace-cdn.com/content/v1/6874a80a8aaa4562bb04c247/b4def439-2eb4-472d-9e44-8a38bed9cb6a/CF26+Kim+Gordon.jpg?format=2000w",
+    "thumbnail": "assets/images/gonggonggong-avatar.webp",
+    "source": "https://images.squarespace-cdn.com/content/v1/6874a80a8aaa4562bb04c247/c2476287-bc49-4eec-b4e4-bc0af0f712d4/CF26%2BGGG.jpg",
     "kind": "portrait",
-    "name": "Kim Gordon",
-    "large": "assets/large/kimgordon-avatar.webp",
+    "name": "Gong Gong Gong",
+    "large": "assets/large/gonggonggong-avatar.webp",
     "dimensions": [
       1600,
-      900
+      993
     ],
     "sourceDimensions": [
       1920,
-      1080
+      1192
     ],
-    "bytes": 108624
+    "bytes": 377656
   },
   {
     "thumbnail": "assets/images/malcolmtodd-album-1.webp",

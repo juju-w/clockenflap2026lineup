@@ -14,7 +14,7 @@ Hover a name to meet the artist. Click to open a record-sleeve-style profile wit
 - Keyboard navigation, reduced-motion support and mobile layouts.
 - No accounts, analytics or backend. Picks are stored on the current device.
 
-The poster retains the official billing. The Schedule tab has 83 performances across six music stages on 4–6 December, verified against the official timetable on 22 November 2026. Nono and Summertime Sadness share a joint set; Luci Gang is billed with Rujé and Rohann. Previously saved artists carry into the timetable.
+The poster retains the official billing. The Schedule tab has 83 performances across six music stages on 4–6 December, verified against the official timetable on 3 December 2026. Nono and Summertime Sadness share a joint set; Luci Gang is billed with Rujé and Rohann. Previously saved artists carry into the timetable.
 
 ## Run locally
 
@@ -74,6 +74,6 @@ Several labels are cropped in the official Sunday source image. Their times were
 
 这是 `juju-w` 做的鸡飞阵容互动大字报。点名字可以看艺人背景、推荐专辑；想看清单按日整理，也可以保存成个人阵容海报。默认英文，支持中文切换。
 
-网页和小红书小工具共用一套代码。「时间表」已接入 11 月 22 日核对的官方六舞台、83 场演出，支持分日舞台表、时间线、按场勾选、撞场及提前换舞台提示，选一天、两天或三天导出同一张图片。原先收藏的艺人会带入排程。周日原图少数时间文字被遮挡，对应场次已按官方时间网格核读。
+网页和小红书小工具共用一套代码。「时间表」已接入 12 月 3 日核对的官方六舞台、83 场演出，支持分日舞台表、时间线、按场勾选、撞场及提前换舞台提示，选一天、两天或三天导出同一张图片。原先收藏的艺人会带入排程。周日原图少数时间文字被遮挡，对应场次已按官方时间网格核读。
 
 代码采用 MIT 协议；艺人照片、专辑封面和品牌名称不在 MIT 授权范围内。来源说明见 [ASSETS.md](ASSETS.md)。

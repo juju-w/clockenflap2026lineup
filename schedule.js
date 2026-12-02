@@ -76,8 +76,9 @@
   }
   function renderWarnings(container,analysis){
     container.textContent='';
-    if(!analysis.conflicts.length&&!analysis.transfers.length){container.hidden=true;return;}
-    container.hidden=false;
+    var update=data.updates&&data.updates[day];
+    container.hidden=!update&&!analysis.conflicts.length&&!analysis.transfers.length;
+    if(update)container.appendChild(el('p','schedule-warning',text(update.en,update.zh)));
     analysis.conflicts.forEach(function(pair){container.appendChild(el('p','schedule-warning',name(pair.a)+' / '+name(pair.b)+' · '+text(pair.minutes+' min overlap','重叠 '+pair.minutes+' 分钟')));});
     analysis.transfers.forEach(function(pair){container.appendChild(el('p','schedule-transfer',name(pair.a)+' → '+name(pair.b)+' · '+text('Leave early to change stages','需要提前换舞台')));});
   }
@@ -97,7 +98,7 @@
     $('schedule-grid-mode').setAttribute('aria-pressed',String(view==='grid'));$('schedule-list-mode').setAttribute('aria-pressed',String(view==='list'));
     $('schedule-original').textContent=text('Official timetable ↗','官方原表 ↗');
     $('schedule-family').textContent=text('Family programme ↗','家庭节目表 ↗');
-    $('schedule-status').textContent=text('Official schedule · checked 22 NOV · subject to change','官方时间表 · 11.22 核对 · 演出安排以官方最新公布为准');
+    $('schedule-status').textContent=text('Official schedule · checked ','官方时间表 · 核对日期 ')+data.checked+text(' · subject to change',' · 以官方最新安排为准');
     $('schedule-export-title').textContent=text('Save your timetable','保存我的时间表');
     $('schedule-export-hint').textContent=text('Choose one, two or three days for one image.','勾选一天、两天或三天，合成一张图。');
     $('schedule-export').textContent=busy?text('Creating…','生成中…'):text('Create share image','生成分享图');
@@ -164,7 +165,7 @@
         var ny=top+height+28;ctx.fillStyle='#ffa3ad';ctx.font='500 24px Arial, "PingFang SC", sans-serif';g.noteLines.forEach(function(lines){lines.forEach(function(line){ctx.fillText(line,pad+10,ny);ny+=32;});ny+=8;});
         y+=g.height;
       });
-      ctx.fillStyle='#86a99a';ctx.font='500 22px Arial, "PingFang SC", sans-serif';ctx.fillText(text('HONG KONG TIME (UTC+8) · OFFICIAL TIMES CHECKED 22 NOV · SUBJECT TO CHANGE','香港时间（UTC+8）· 11.22 核对 · 以官方最新安排为准'),pad,canvas.height-102,width-pad*2);
+      ctx.fillStyle='#86a99a';ctx.font='500 22px Arial, "PingFang SC", sans-serif';ctx.fillText(text('HONG KONG TIME (UTC+8) · CHECKED ','香港时间（UTC+8）· 核对日期 ')+data.checked+text(' · SUBJECT TO CHANGE',' · 以官方最新安排为准'),pad,canvas.height-102,width-pad*2);
       ctx.globalAlpha=.55;ctx.fillStyle='#faead4';ctx.font='500 25px Arial, sans-serif';ctx.fillText('juju-w.github.io/clockenflap2026lineup',pad,canvas.height-57);ctx.globalAlpha=1;
       await app.presentCanvas(canvas,text('My Clockenflap timetable','我的鸡飞时间表'),'my-clockenflap-timetable-'+groups.map(function(g){return g.day;}).join('-')+'.png',$('schedule-export'));
     }catch(error){app.toast(text('Could not create the image. Please try again.','图片生成失败，请再试一次。'));}

@@ -51,7 +51,8 @@
     if(list)details.appendChild(el('small','set-stage',stages[set.stageId].name.en));
     if(conflictIds[set.id])details.appendChild(el('span','set-conflict',text('Overlap','撞场')));
     open.appendChild(details);
-    var pick=button(picked?'♥':'♡','set-pick',notifySet(set));pick.dataset.setPick=set.id;
+    var pick=button('', 'set-pick',notifySet(set));pick.dataset.setPick=set.id;
+    pick.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
     pick.setAttribute('aria-pressed',String(picked));pick.setAttribute('aria-label',text(picked?'Remove ':'Want to see ',picked?'取消想看 ':'想看 ')+name(set));
     node.appendChild(open);node.appendChild(pick);
     return node;

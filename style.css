@@ -289,14 +289,17 @@ button:focus,a:focus,input:focus{outline:2px solid currentColor;outline-offset:4
 .set-open{width:100%;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:4px 38px 4px 9px}
 .set-open strong{font-size:13px;font-weight:800;line-height:1.18;overflow-wrap:anywhere}
 .set-time{font-size:11px;white-space:nowrap;opacity:.75;font-variant-numeric:tabular-nums}
-.set-pick{position:absolute;top:1px;right:1px;width:36px;height:36px;font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:1;border-radius:50%}
+.set-pick{position:absolute;top:1px;right:1px;width:36px;height:36px;padding:0;line-height:1;display:flex;align-items:center;justify-content:center;z-index:1;border-radius:50%}
+.set-pick svg{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7}
+.set-pick[aria-pressed=true] svg{fill:currentColor}
 .set-pick:hover,.set-pick:focus-visible{background:#ffffff26}
 .set-conflict{font-size:9px;font-weight:800;background:#f37788;color:#002c24;padding:2px 4px;border-radius:2px;pointer-events:none}
 .schedule-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .schedule-list-set{position:relative;min-height:66px;border:1px solid #436a56;border-left:4px solid var(--stage-color);background:#103e30}
 .schedule-list-set .set-open{padding:9px 55px 9px 13px}.schedule-list-set .set-open strong{font-size:17px}
-.set-details{display:flex;align-items:center;flex-wrap:wrap;margin-top:4px;line-height:1.25}
+.set-details{position:relative;display:flex;align-items:center;flex-wrap:wrap;width:100%;padding-right:34px;margin-top:4px;line-height:1.25}
 .set-details>*+*{margin-left:8px}
+.set-details>.set-conflict{position:absolute;top:0;right:0;margin-left:0}
 .set-stage{font-size:10px;letter-spacing:.03em;opacity:.65}
 .schedule-list-set .set-pick{top:50%;right:5px;transform:translateY(-50%);width:44px;height:44px}
 .schedule-list-set.has-conflict{box-shadow:inset 0 0 0 2px #f37788}

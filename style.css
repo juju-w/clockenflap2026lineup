@@ -27,6 +27,10 @@
  .album-sleeve>strong{font-size:14px}
 }
 .dialog-top,.wishlist-dialog>header{position:sticky;top:0;z-index:2;background:var(--paper)}
+.want-button{display:inline-flex;min-height:44px;max-width:100%;white-space:nowrap}
+.want-button>span{display:block;flex:none;width:6em;text-align:left}
+html[lang="zh-CN"] .want-button>span{width:3em}
+.want-button svg{display:block;flex:none}
 @media(max-width:600px){.bottom-rail{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}}
 .poster{-webkit-user-select:none;user-select:none}
 .artist-name.is-hovered{transform:none}

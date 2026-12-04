@@ -1,6 +1,12 @@
 window.LINEUP_LOCALES = {
   en: {
-    lineupTab:'Lineup',scheduleTab:'Schedule',
+    viewNav:'Lineup, schedule or map',lineupTab:'Lineup',scheduleTab:'Schedule',mapTab:'Map',includeMap:'Include festival map',
+    mapHeading:'Find your way',mapHint:'Official 2026 map · Zoom in, then scroll to explore.',
+    mapZoom:'Map zoom',zoomIn:'Zoom in',zoomOut:'Zoom out',fitMap:'Fit',saveMap:'Save map',
+    mapRegion:'Official festival map. Use arrow keys or scroll to move around.',
+    mapAlt:'Official Clockenflap 2026 festival map with six stages, entrances, toilets, food and water stations.',
+    mapError:'The map could not load. Please reload the page.',mapKey:'Map key',
+    mapCredit:'Map © Clockenflap · Official website, checked 4 Dec 2026. Follow signs on site.',
     datePending:'Date to be announced', posterEntry:'Listed on the official 2026 festival poster.',
     planLineup:'Pick artists & share', planMode:'Choose list view', pickArtists:'Pick artists', selectedArtists:'My picks',
     emptyPicks:'Open Pick artists to start your list.',
@@ -22,7 +28,13 @@ window.LINEUP_LOCALES = {
     remove:'Remove ', artistAction:'Explore biography and music', cover:' cover', photo:' press photo'
   },
   zh: {
-    lineupTab:'阵容',scheduleTab:'时间表',
+    viewNav:'阵容、时间表或地图',lineupTab:'阵容',scheduleTab:'时间表',mapTab:'地图',includeMap:'分享图附上地图',
+    mapHeading:'场地地图',mapHint:'2026 官方原图 · 放大后可上下左右滑动查看。',
+    mapZoom:'地图缩放',zoomIn:'放大',zoomOut:'缩小',fitMap:'全图',saveMap:'保存地图',
+    mapRegion:'官方场地地图，可滑动或用方向键移动。',
+    mapAlt:'2026 鸡飞官方场地地图，包含六个舞台、出入口、洗手间、餐饮和饮水点。',
+    mapError:'地图没有加载成功，请刷新页面。',mapKey:'图例中英对照',
+    mapCredit:'地图 © Clockenflap · 来自官网，2026.12.4 核对。现场以指示牌为准。',
     datePending:'演出日期待公布', posterEntry:'已列入 2026 年鸡飞官方海报。',
     planLineup:'选艺人 · 生成分享图', planMode:'切换名单', pickArtists:'选艺人', selectedArtists:'我的想看',
     emptyPicks:'点「选艺人」，把想看的加进来。',

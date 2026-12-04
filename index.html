@@ -24,9 +24,10 @@
     </div>
   </header>
 
-  <nav class="view-tabs" aria-label="Lineup or schedule">
+  <nav class="view-tabs" data-i18n-aria="viewNav" aria-label="Lineup, schedule or map">
     <button type="button" data-view="lineup" aria-pressed="true" data-i18n="lineupTab">Lineup</button>
     <button type="button" data-view="schedule" aria-pressed="false" data-i18n="scheduleTab">Schedule</button>
+    <button type="button" data-view="map" aria-pressed="false" data-i18n="mapTab">Map</button>
   </nav>
   <main id="lineup-panel" class="poster" data-i18n-aria="posterLabel" aria-label="Clockenflap 2026 interactive lineup poster">
     <div class="poster-sheet">
@@ -52,6 +53,7 @@
       <div class="schedule-segment" role="group" aria-label="Select performances"><button id="schedule-all" type="button" aria-pressed="true"></button><button id="schedule-picked" type="button" aria-pressed="false"></button></div>
       <div class="schedule-segment" role="group" aria-label="Schedule layout"><button id="schedule-grid-mode" type="button" aria-pressed="true"></button><button id="schedule-list-mode" type="button" aria-pressed="false"></button></div>
       <button id="schedule-original" type="button" class="schedule-source"></button>
+      <button id="schedule-map" type="button" class="schedule-source" data-i18n="mapTab">Map</button>
     </div>
     <p id="schedule-count" class="schedule-count" aria-live="polite"></p>
     <div id="schedule-warnings" class="schedule-warnings" aria-live="polite" hidden></div>
@@ -60,9 +62,29 @@
     <section class="schedule-export-box" aria-labelledby="schedule-export-title">
       <div><h2 id="schedule-export-title"></h2><p id="schedule-export-hint"></p></div>
       <div id="schedule-export-days" class="schedule-export-days"></div>
+      <label class="schedule-include-map"><input id="schedule-include-map" type="checkbox"><span data-i18n="includeMap">Include festival map</span></label>
       <button id="schedule-export" type="button" class="export-wishlist"></button>
     </section>
     <footer class="schedule-footnotes"><p id="schedule-status"></p><button id="schedule-family" type="button" class="schedule-source"></button></footer>
+  </section>
+
+  <section id="map-panel" class="map-panel" aria-labelledby="map-heading" hidden>
+    <header class="schedule-header"><p>4–6 DEC 2026 · CENTRAL HARBOURFRONT</p><h1 id="map-heading" data-i18n="mapHeading">Find your way</h1><p data-i18n="mapHint">Official 2026 map · Zoom in, then scroll to explore.</p></header>
+    <div class="map-toolbar">
+      <div class="map-zoom" role="group" data-i18n-aria="mapZoom" aria-label="Map zoom">
+        <button id="map-zoom-out" type="button" data-i18n-aria="zoomOut" aria-label="Zoom out">−</button>
+        <output id="map-scale" aria-live="polite">100%</output>
+        <button id="map-zoom-in" type="button" data-i18n-aria="zoomIn" aria-label="Zoom in">+</button>
+        <button id="map-fit" type="button" data-i18n="fitMap">Fit</button>
+      </div>
+      <button id="map-save" type="button" class="map-save" data-i18n="saveMap">Save map</button>
+    </div>
+    <div id="map-viewport" class="map-viewport" role="region" tabindex="0" data-i18n-aria="mapRegion" aria-label="Official festival map. Use arrow keys or scroll to move around.">
+      <img id="festival-map" src="./assets/map/official-2026-v6.jpg" width="2250" height="3011" loading="lazy" data-i18n-alt="mapAlt" alt="Official Clockenflap 2026 festival map with six stages, entrances, toilets, food and water stations.">
+    </div>
+    <p id="map-error" class="map-error" data-i18n="mapError" role="status" hidden>The map could not load. Please reload the page.</p>
+    <details class="map-key"><summary data-i18n="mapKey">Map key</summary><dl id="map-key-list"></dl></details>
+    <p class="map-credit" data-i18n="mapCredit">Map © Clockenflap · Official website, checked 4 Dec 2026. Follow signs on site.</p>
   </section>
 
   <footer class="bottom-rail">
@@ -148,6 +170,6 @@
     </section>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="./data.js"></script><script src="./schedule-data.js"></script><script src="./schedule.js"></script><script src="./locales.js"></script><script src="./compat.js"></script><script src="./platform-web.js"></script><script src="./app.js"></script>
+  <script src="./data.js"></script><script src="./schedule-data.js"></script><script src="./schedule.js"></script><script src="./map.js"></script><script src="./locales.js"></script><script src="./compat.js"></script><script src="./platform-web.js"></script><script src="./app.js"></script>
 </body>
 </html>

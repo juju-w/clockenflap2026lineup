@@ -103,6 +103,7 @@
     $('schedule-export-title').textContent=text('Save your timetable','保存我的时间表');
     $('schedule-export-hint').textContent=text('Choose one, two or three days for one image.','勾选一天、两天或三天，合成一张图。');
     $('schedule-export').textContent=busy?text('Creating…','生成中…'):text('Create share image','生成分享图');
+    $('schedule-include-map').disabled=busy;
     var nav=$('schedule-days');nav.textContent='';
     ['4','5','6'].forEach(function(d){var b=button(dayName(d),'',function(){app.setDay(d);});b.dataset.scheduleDay=d;b.setAttribute('aria-pressed',String(d===day));nav.appendChild(b);});
     var checks=$('schedule-export-days');checks.textContent='';
@@ -132,6 +133,7 @@
     busy=true;render();
     try{
       if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      var mapImage=$('schedule-include-map').checked?await window.CF_MAP.load():null;
       var groups=['4','5','6'].map(function(d){
         var items=picked.filter(function(s){return s.day===d;});if(!items.length)return null;
         var first=Math.floor(Math.min.apply(null,items.map(function(s){return minute(s.start);}))/60)*60;
@@ -142,7 +144,8 @@
       }).filter(Boolean);
       var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),width=1600,pad=64,scale=3,axis=78,area=width-pad*2-axis;
       groups.forEach(function(g){g.noteLines=g.notes.map(function(note){return wrap(ctx,note,width-pad*2-30,'500 24px Arial, "PingFang SC", sans-serif');});g.height=134+(g.last-g.first)*scale+28+g.noteLines.reduce(function(h,lines){return h+lines.length*32+8;},0)+42;});
-      canvas.width=width;canvas.height=280+groups.reduce(function(h,g){return h+g.height;},0)+124;
+      var mapHeight=mapImage?Math.round((width-pad*2)*mapImage.naturalHeight/mapImage.naturalWidth):0;
+      canvas.width=width;canvas.height=280+groups.reduce(function(h,g){return h+g.height;},0)+124+(mapImage?mapHeight+120:0);
       ctx.fillStyle='#002c24';ctx.fillRect(0,0,width,canvas.height);ctx.textBaseline='top';
       ctx.fillStyle='#00d9b4';ctx.font='800 26px Arial, sans-serif';ctx.fillText('CLOCKENFLAP 2026  /  HONG KONG',pad,48);
       ctx.fillStyle='#faead4';ctx.font='900 88px Arial, "PingFang SC", sans-serif';ctx.fillText(text('MY CLOCKENFLAP','我的鸡飞时间表'),pad,102,width-pad*2);
@@ -166,6 +169,11 @@
         var ny=top+height+28;ctx.fillStyle='#ffa3ad';ctx.font='500 24px Arial, "PingFang SC", sans-serif';g.noteLines.forEach(function(lines){lines.forEach(function(line){ctx.fillText(line,pad+10,ny);ny+=32;});ny+=8;});
         y+=g.height;
       });
+      if(mapImage){
+        ctx.fillStyle='#faead4';ctx.font='800 32px Arial, "PingFang SC", sans-serif';ctx.fillText(text('OFFICIAL FESTIVAL MAP','官方场地地图'),pad,y+10);
+        ctx.drawImage(mapImage,pad,y+62,width-pad*2,mapHeight);
+        ctx.fillStyle='#86a99a';ctx.font='500 20px Arial, "PingFang SC", sans-serif';ctx.fillText(text('Map © Clockenflap · checked 4 Dec 2026','地图 © Clockenflap · 2026.12.4 核对'),pad,y+mapHeight+76);
+      }
       ctx.fillStyle='#86a99a';ctx.font='500 22px Arial, "PingFang SC", sans-serif';ctx.fillText(text('HONG KONG TIME (UTC+8) · CHECKED ','香港时间（UTC+8）· 核对日期 ')+data.checked+text(' · SUBJECT TO CHANGE',' · 以官方最新安排为准'),pad,canvas.height-102,width-pad*2);
       ctx.globalAlpha=.55;ctx.fillStyle='#faead4';ctx.font='500 25px Arial, sans-serif';ctx.fillText('juju-w.github.io/clockenflap2026lineup',pad,canvas.height-57);ctx.globalAlpha=1;
       await app.presentCanvas(canvas,text('My Clockenflap timetable','我的鸡飞时间表'),'my-clockenflap-timetable-'+groups.map(function(g){return g.day;}).join('-')+'.png',$('schedule-export'));

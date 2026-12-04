@@ -2,6 +2,8 @@
 
 Implemented 22 November 2026. `schedule-data.js` holds 83 music performances across the six official stages. `schedule.js` provides the stage grid, timeline, selected-set view, overlap and change-stage notices, and combined Canvas export. Source images are local WebP assets. Family programmes are available as a separately viewable official sheet.
 
+On 4 December, added `map.js` and the locally packaged official 2026 V6 JPEG from https://www.clockenflap.com/2026-map. The Map tab supports zoom, scrolling, a bilingual key, and full-resolution PNG export through the shared platform adapter. The schedule exporter optionally appends the map, disabled by default. This is the original English map, not a translated replacement artwork; no distances or walking times are inferred from the illustration.
+
 Selections use the existing `cf2026-poster-wishlist` and per-performance overrides in `cf2026-schedule-picks`. An explicit performance selection takes precedence over artist interest. This also distinguishes Loisey’s solo set from Loisey × Gill Mok, while Luci Gang, Rujé and Rohann refer to a shared performance.
 
 A few Sunday labels in the official source are cropped. Their start/end positions were read from the official labelled grid and tagged in the source data. Recheck those records if the organiser replaces the image.

@@ -68,7 +68,9 @@ The **Schedule** tab reuses the artist profiles and wishlist. Browse the six-sta
 
 `schedule-data.js` records the official sources, explicit Hong Kong timestamps, stable performance IDs and shared artist IDs. `schedule.js` renders the timetable and uses the same platform image-save adapter as the poster. `scripts/check-schedule.js` validates references and checks overlap boundaries, cross-day comparisons and joint sets.
 
-Several labels are cropped in the official Sunday source image. Their times were transcribed from the labelled grid boundaries and carry `timeBasis: official-grid-boundaries`. No walking-time estimates are supplied without a verified map. Stage times may change. The data contract is documented in [the schedule notes](docs/SCHEDULE.md).
+The **Map** tab contains the official 2026 V6 festival map, checked on 4 December. Zoom from 100% to 400%, scroll to read the details, save a full-resolution PNG, or opt to include it below your timetable share image. A Chinese/English key accompanies the original English artwork. The image is packaged locally in both website and Xiaohongshu builds; no image host is required.
+
+Several labels are cropped in the official Sunday source image. Their times were transcribed from the labelled grid boundaries and carry `timeBasis: official-grid-boundaries`. The illustrated map does not establish measured distances or walking times, so no walking estimates are supplied. Stage times may change. The data contract is documented in [the schedule notes](docs/SCHEDULE.md).
 
 ## 中文
 

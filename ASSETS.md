@@ -1,5 +1,7 @@
 # Artwork and data sources
 
+The map at `assets/map/official-2026-v6.jpg` is the unmodified official 2026 V6 artwork, © Clockenflap. Source: [official festival map page](https://www.clockenflap.com/2026-map), [original JPEG](https://images.squarespace-cdn.com/content/v1/6874a80a8aaa4562bb04c247/8e134d12-7155-45de-a770-883c03e6b056/CF26+MAP_V6.jpg). Checked 4 December 2026. Retained at its original 2250 × 3011 resolution. The accompanying UI key supplies Chinese translations; it does not alter the map or establish walking distances. This third-party artwork is not covered by the code's MIT license.
+
 Original code and documentation are MIT licensed. Artist photographs and album artwork are third-party materials and are **not** relicensed under MIT. Artists, photographers, labels and other respective rights holders retain their rights. These images are included to identify the performers and recommended releases in a fan-made guide. The source links below are provenance, not evidence of an open-content license.
 
 The record and harbour illustrations in `assets/poster/` are original SVG artwork for this fan-made site.

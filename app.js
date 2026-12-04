@@ -42,6 +42,7 @@
     document.querySelectorAll('[data-i18n]').forEach(function(n){var key=n.dataset.i18n;if(window.CF_PLATFORM.target==='xhs'){if(key==='download')key='saveToAlbum';if(key==='saveHint')key='saveAlbumHint';}n.textContent=t(key);});
     document.querySelectorAll('[data-i18n-html]').forEach(function(n){n.innerHTML=t(n.dataset.i18nHtml);});
     document.querySelectorAll('[data-i18n-aria]').forEach(function(n){n.setAttribute('aria-label',t(n.dataset.i18nAria));});
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(n){n.alt=t(n.dataset.i18nAlt);});
     document.querySelectorAll('[data-language]').forEach(function(n){n.setAttribute('aria-pressed',String(n.dataset.language===language));});
     $('lineup').querySelectorAll('[data-artist]').forEach(function(button){
       var a=byId[button.dataset.artist];
@@ -56,6 +57,7 @@
     $('copy-message').textContent=copyState?t(copyState==='success'?'copySuccess':'copyFallback'):'';
     requestAnimationFrame(fitPoster);
     if(schedule)schedule.refresh();
+    if(window.CF_MAP)window.CF_MAP.refresh();
   }
   // Only transform/opacity are animated. Cancelled exits cannot hide a reopened layer.
   function animate(node,frames,duration,easing){
@@ -606,8 +608,10 @@
   }
   function setView(view){
     hideHover();$('lineup-panel').hidden=view!=='lineup';$('schedule-panel').hidden=view!=='schedule';
+    $('map-panel').hidden=view!=='map';
     document.querySelectorAll('[data-view]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.view===view));});
     if(view==='schedule'){if(selectedDay==='all')setDay('4');else schedule.refresh(selectedDay);}
+    else if(view==='map')window.CF_MAP.show();
     else requestAnimationFrame(fitPoster);
   }
   async function presentCanvas(canvas,title,filename,focus){
@@ -617,6 +621,7 @@
     else $('share-lineup-image').hidden=!(window.CF_PLATFORM.canShareFile&&window.CF_PLATFORM.canShareFile(blob,filename));
   }
   document.querySelectorAll('[data-view]').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view);});});
+  $('schedule-map').addEventListener('click',function(){setView('map');$('map-heading').focus({preventScroll:true});});
   function activeDialog(){if(!$('media-layer').hidden&&!$('media-layer').inert)return $('media-dialog');if(!$('artist-layer').hidden&&!$('artist-layer').inert)return $('artist-dialog');if(!$('wishlist-layer').hidden&&!$('wishlist-layer').inert)return $('wishlist-dialog');return null;}
   function handleKeys(event){
     var dialog=activeDialog();if(!dialog){if(event.key==='Escape')hideHover();return;}
@@ -667,7 +672,9 @@
     language:function(){return language;},artist:function(id){return byId[id];},setPicked:setPicked,toggleSet:toggleSet,setDay:setDay,
     openArtist:openArtist,presentCanvas:presentCanvas,showImage:function(src,title,focus){openMedia(src,title,false,focus);},toast:showToast
   });
+  if(window.CF_MAP)window.CF_MAP.init({language:function(){return language;},presentCanvas:presentCanvas,toast:showToast});
   renderPoster();applyLanguage();fromLocation();
+  var initialView=location.search.match(/[?&]view=(map|schedule)(?:&|$)/);if(initialView)setView(initialView[1]);
   hydrateWishlist();
   if(window.CF_CAP){window.CF_CAP.getBuildVersion().then(function(v){shareReady=window.CF_CAP.atLeast(v,9530);refreshShareVisibility();});}else{refreshShareVisibility();}
   var warmPortraits=function(){artists.filter(function(a){return !!a.avatar;}).forEach(function(a){var image=new Image();image.decoding='async';image.src=a.avatar;if(image.decode)image.decode().catch(function(){});});};

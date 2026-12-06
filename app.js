@@ -516,6 +516,7 @@
     exporting=true;var token=++exportGeneration;$('export-wishlist').disabled=true;$('export-wishlist').setAttribute('aria-busy','true');
     try{
       if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      var shareFooter=window.CF_SHARE_IMAGE,qrImage=await shareFooter.load();
       var canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),width=1080,padding=62;
       var columns=selected.length>9?2:1,contentWidth=width-padding*2,cardWidth=(contentWidth-(columns-1)*20)/columns;
       var rowHeight=columns===2?73:selected.length<=5?112:84,dayGap=30,dayHeader=72;
@@ -524,7 +525,8 @@
         return {day:day,items:items,rows:Math.ceil(items.length/columns)};
       }).filter(function(g){return g.items.length;});
       var height=groups.reduce(function(h,g){return h+dayHeader+g.rows*rowHeight+dayGap;},0);
-      canvas.width=width;canvas.height=Math.max(1440,272+height+124);
+      var footerHeight=shareFooter.height(width);
+      canvas.width=width;canvas.height=Math.max(1440,272+height+footerHeight);
       ctx.fillStyle='#002c24';ctx.fillRect(0,0,width,canvas.height);
       ctx.textBaseline='middle';
       ctx.fillStyle='#00d9b4';ctx.font='800 26px Arial, sans-serif';ctx.fillText('CLOCKENFLAP 2026  /  HONG KONG',padding,66);
@@ -532,7 +534,7 @@
       ctx.fillText(language==='en'?'MY CLOCKENFLAP':'我的鸡飞',padding,152,contentWidth);
       ctx.fillStyle='#ffa3ad';ctx.font='700 26px Arial, sans-serif';
       ctx.fillText(groups.map(function(g){return dayLabel(g.day);}).join('  /  '),padding,224,contentWidth);
-      var spare=canvas.height-272-height-124;
+      var spare=canvas.height-272-height-footerHeight;
       var y=272+Math.floor(spare*.18);
       groups.forEach(function(g){
         var color=g.day==='4'?'#ffa3ad':g.day==='5'?'#00d9b4':'#fff0ad';
@@ -551,10 +553,8 @@
         y+=g.rows*rowHeight+dayGap;
       });
       var harbour=document.querySelector('.poster-ground');
-      if(spare>=230&&harbour.complete&&harbour.naturalWidth)ctx.drawImage(harbour,0,canvas.height-318,width,190);
-      ctx.fillStyle='#367367';ctx.fillRect(padding,canvas.height-102,contentWidth,1);
-      ctx.fillStyle='#faead4';ctx.font='700 23px Arial, sans-serif';ctx.fillText('juju-w · '+countLabel(selected.length),padding,canvas.height-68);
-      ctx.font='20px Arial, sans-serif';ctx.fillText('juju-w.github.io/clockenflap2026lineup',padding,canvas.height-35);
+      if(spare>=230&&harbour.complete&&harbour.naturalWidth)ctx.drawImage(harbour,0,canvas.height-footerHeight-194,width,190);
+      shareFooter.draw(ctx,width,canvas.height-footerHeight,padding,language,'juju-w · '+countLabel(selected.length),qrImage);
       var blob=await new Promise(function(resolve,reject){canvas.toBlob(function(result){result?resolve(result):reject(new Error('Empty image'));},'image/png');});
       if(token!==exportGeneration||$('wishlist-layer').hidden||$('wishlist-layer').inert)return;
       var url=URL.createObjectURL(blob);

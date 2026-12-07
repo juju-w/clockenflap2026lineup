@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "year": 2027,
+  "timezone": "Asia/Shanghai",
+  "status": "demo",
+  "published": true,
+  "checked": "2026-12-07",
+  "sources": [
+    {
+      "id": "demo",
+      "label": "Fictional template fixture; not an actual event"
+    }
+  ],
+  "artists": [],
+  "stages": [
+    {
+      "id": "meadow",
+      "name": {
+        "en": "MEADOW",
+        "zh": "草地舞台"
+      },
+      "color": "#e9a789"
+    },
+    {
+      "id": "tent",
+      "name": {
+        "en": "TENT",
+        "zh": "帐篷舞台"
+      },
+      "color": "#b6dd98"
+    }
+  ],
+  "sets": [
+    {
+      "id": "opening-glassgarden",
+      "artistId": "glassgarden",
+      "artistIds": [
+        "glassgarden"
+      ],
+      "stageId": "meadow",
+      "day": "opening",
+      "start": "2027-05-01T22:30:00+08:00",
+      "end": "2027-05-02T00:30:00+08:00",
+      "sourceId": "demo"
+    },
+    {
+      "id": "opening-softsignal",
+      "artistId": "softsignal",
+      "artistIds": [
+        "softsignal"
+      ],
+      "stageId": "tent",
+      "day": "opening",
+      "start": "2027-05-01T23:45:00+08:00",
+      "end": "2027-05-02T00:15:00+08:00",
+      "sourceId": "demo"
+    },
+    {
+      "id": "closing-eveningcurrent",
+      "artistId": "eveningcurrent",
+      "artistIds": [
+        "eveningcurrent"
+      ],
+      "stageId": "meadow",
+      "day": "closing",
+      "start": "2027-05-02T15:00:00+08:00",
+      "end": "2027-05-02T16:00:00+08:00",
+      "sourceId": "demo"
+    },
+    {
+      "id": "closing-yellowroom",
+      "artistId": "yellowroom",
+      "artistIds": [
+        "yellowroom"
+      ],
+      "stageId": "tent",
+      "day": "closing",
+      "start": "2027-05-02T16:00:00+08:00",
+      "end": "2027-05-02T17:00:00+08:00",
+      "sourceId": "demo"
+    }
+  ]
+}

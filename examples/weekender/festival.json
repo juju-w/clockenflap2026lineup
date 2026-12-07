@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "field-notes-demo",
+  "name": {
+    "en": "Field Notes",
+    "zh": "原野周末"
+  },
+  "year": 2027,
+  "siteTitle": "Field Notes · Template demo",
+  "wordmark": "Field Notes",
+  "publicUrl": "https://example.com/field-notes/",
+  "location": {
+    "en": "DEMO",
+    "zh": "演示"
+  },
+  "venue": {
+    "en": "Fictional venue",
+    "zh": "虚构场地"
+  },
+  "timezone": "Asia/Shanghai",
+  "timeLabel": {
+    "en": "Local time (UTC+8)",
+    "zh": "当地时间（UTC+8）"
+  },
+  "timeAbbreviation": "UTC+8",
+  "dates": {
+    "en": "1–2 MAY 2027",
+    "zh": "2027.5.1–2"
+  },
+  "defaultLanguage": "en",
+  "author": "juju-w",
+  "demo": true,
+  "theme": {
+    "forest": "#202b38",
+    "mint": "#b6dd98",
+    "coral": "#e9a789",
+    "paper": "#f7f0db",
+    "ink": "#202b38"
+  },
+  "days": [
+    {
+      "id": "opening",
+      "date": "2027-05-01",
+      "shortDate": "5.1",
+      "short": {
+        "en": "SAT",
+        "zh": "周六"
+      },
+      "label": {
+        "en": "SAT 1 MAY",
+        "zh": "5.1 周六"
+      },
+      "color": "#e9a789"
+    },
+    {
+      "id": "closing",
+      "date": "2027-05-02",
+      "shortDate": "5.2",
+      "short": {
+        "en": "SUN",
+        "zh": "周日"
+      },
+      "label": {
+        "en": "SUN 2 MAY",
+        "zh": "5.2 周日"
+      },
+      "color": "#b6dd98"
+    }
+  ],
+  "modules": {
+    "artistDetails": true,
+    "albums": true,
+    "wishlist": true,
+    "schedule": true,
+    "map": false,
+    "share": true,
+    "qr": false
+  },
+  "poster": {},
+  "share": {
+    "myLineup": {
+      "en": "MY FIELD NOTES",
+      "zh": "我的原野周末"
+    },
+    "myTimetable": {
+      "en": "MY FIELD NOTES",
+      "zh": "我的原野时间表"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 /* Regressions for official time data and overlap/transfer boundaries. */
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const root=path.resolve(__dirname,'..'),context={window:{}};vm.createContext(context);
-for(const file of ['data.js','schedule-data.js','schedule.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context);
+for(const file of ['festival-config.js','festival.js','data.js','schedule-data.js','schedule.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context);
 const moduleData=context.window.CF_SCHEDULE_DATA,engine=context.window.CF_SCHEDULE;
 const ids=new Set(),profiles=context.window.LINEUP_DATA.artists.concat(context.window.LINEUP_DATA.posterEntries,moduleData.artists),artists=new Map(profiles.map(a=>[a.id,a])),sources=new Set(moduleData.sources.map(s=>s.id));
 assert(moduleData.published&&moduleData.status==='official');assert.equal(moduleData.year,2026);

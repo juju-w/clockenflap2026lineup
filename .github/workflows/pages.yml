@@ -20,15 +20,24 @@ jobs:
       - name: Check runtime and offline adapter
         run: |
           node scripts/check.js
-          for file in app.js map.js share-image.js schedule.js schedule-data.js compat.js platform-web.js platform-xhs.js data.js locales.js; do node --check "$file"; done
+          for file in festival-config.js festival.js app.js map.js share-image.js schedule.js schedule-data.js compat.js platform-web.js platform-xhs.js data.js locales.js; do node --check "$file"; done
       - name: Build website and offline package
         run: |
           python3 scripts/build.py web
           python3 scripts/build.py xhs
+          python3 scripts/build.py web --festival examples/weekender
+          python3 scripts/build.py xhs --festival examples/weekender
+          python3 scripts/package_template.py
+          cp -R dist/field-notes-demo-web dist/web/template-demo
+          cp dist/festival-template.zip dist/web/festival-template.zip
       - uses: actions/upload-artifact@v4
         with:
           name: xhs-offline-package
           path: dist/clockenflap2026lineup-xhs.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reusable-festival-template
+          path: dist/festival-template.zip
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request'
         with:

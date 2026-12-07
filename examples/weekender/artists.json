@@ -1,0 +1,77 @@
+{
+  "artists": [
+    {
+      "id": "glassgarden",
+      "name": "Glass Garden",
+      "nameZh": "玻璃花园",
+      "officialDay": "opening",
+      "genres": [
+        "梦幻流行"
+      ],
+      "intro": "这是模板中的虚构艺人，用来演示简介、照片、作品和想看功能。替换为真实艺人资料后再发布。",
+      "introEn": "A fictional artist used only to demonstrate profiles, artwork, releases and saved picks. Replace with verified artist information before publishing.",
+      "avatar": "assets/demo/artist.svg",
+      "albums": [
+        {
+          "title": "Demo Record 1",
+          "year": 2027,
+          "cover": "assets/demo/record.svg"
+        }
+      ]
+    },
+    {
+      "id": "softsignal",
+      "name": "Soft Signal",
+      "nameZh": "柔和信号",
+      "officialDay": "opening",
+      "genres": [
+        "独立摇滚"
+      ],
+      "intro": "这是模板中的虚构艺人，用来演示简介、照片、作品和想看功能。替换为真实艺人资料后再发布。",
+      "introEn": "A fictional artist used only to demonstrate profiles, artwork, releases and saved picks. Replace with verified artist information before publishing.",
+      "avatar": "assets/demo/artist.svg",
+      "albums": [
+        {
+          "title": "Demo Record 2",
+          "year": 2027,
+          "cover": "assets/demo/record.svg"
+        }
+      ]
+    },
+    {
+      "id": "eveningcurrent",
+      "name": "Evening Current",
+      "nameZh": "傍晚电流",
+      "officialDay": "closing",
+      "genres": [
+        "梦幻流行"
+      ],
+      "intro": "这是模板中的虚构艺人，用来演示简介、照片、作品和想看功能。替换为真实艺人资料后再发布。",
+      "introEn": "A fictional artist used only to demonstrate profiles, artwork, releases and saved picks. Replace with verified artist information before publishing.",
+      "avatar": "assets/demo/artist.svg",
+      "albums": [
+        {
+          "title": "Demo Record 3",
+          "year": 2027,
+          "cover": "assets/demo/record.svg"
+        }
+      ]
+    },
+    {
+      "id": "yellowroom",
+      "name": "Yellow Room",
+      "nameZh": "黄色房间",
+      "officialDay": "closing",
+      "genres": [
+        "独立摇滚"
+      ],
+      "intro": "这是模板中的虚构艺人，用来演示简介、照片、作品和想看功能。替换为真实艺人资料后再发布。",
+      "introEn": "A fictional artist used only to demonstrate profiles, artwork, releases and saved picks. Replace with verified artist information before publishing.",
+      "avatar": "assets/demo/artist.svg",
+      "albums": []
+    }
+  ],
+  "previews": [],
+  "posterEntries": [],
+  "posterProgrammes": []
+}

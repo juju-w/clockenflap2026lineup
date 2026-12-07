@@ -2,6 +2,10 @@
 
 A fan-made, interactive Clockenflap 2026 lineup poster by [juju-w](https://github.com/juju-w).
 
+**[Template demo](https://juju-w.github.io/clockenflap2026lineup/template-demo/)** · **[Download reusable source](https://juju-w.github.io/clockenflap2026lineup/festival-template.zip)**
+
+Reusable as a configurable festival template: [中文使用说明](docs/FESTIVAL-TEMPLATE.md), with an explicitly fictional two-day preset in `examples/weekender/`. Artist profiles, albums, wishlist, schedule, map and sharing can be enabled independently. Build-time configuration isolates storage and generates the correct QR code for each deployment.
+
 **[Open the website](https://juju-w.github.io/clockenflap2026lineup/)**
 
 Hover a name to meet the artist. Click to open a record-sleeve-style profile with a biography and recommended albums. Save your picks in a wishlist and export your own lineup poster.

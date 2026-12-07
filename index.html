@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#002c24">
-  <meta name="description" content="Explore the Clockenflap 2026 lineup, discover the artists and their music, and save your favourites. A fan-made guide.">
-  <title>clockenflap2026lineup</title>
+  <meta name="description" content="Explore the artists and plan your festival.">
+  <title>Festival guide</title>
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <p id="festival-demo" class="festival-demo" hidden></p>
   <header class="top-rail">
-    <a class="wordmark" href="./">clockenflap2026lineup</a>
+    <a class="wordmark" href="./">Festival guide</a>
     <nav class="day-nav" data-i18n-aria="dayNav" aria-label="Filter by day">
       <button type="button" data-day="all" data-i18n="all" aria-pressed="true">ALL</button>
       <button type="button" data-day="4" data-i18n="fri" aria-pressed="false">FRI</button>
@@ -29,20 +30,20 @@
     <button type="button" data-view="schedule" aria-pressed="false" data-i18n="scheduleTab">Schedule</button>
     <button type="button" data-view="map" aria-pressed="false" data-i18n="mapTab">Map</button>
   </nav>
-  <main id="lineup-panel" class="poster" data-i18n-aria="posterLabel" aria-label="Clockenflap 2026 interactive lineup poster">
+  <main id="lineup-panel" class="poster" data-i18n-aria="posterLabel" aria-label="Interactive festival lineup poster">
     <div class="poster-sheet">
       <header class="masthead">
         <div class="masthead-meta">
-          <img src="./assets/poster/orbit.svg" width="108" height="64" alt="">
-          <time class="poster-date" datetime="2026-12-04">4–6 DEC 2026</time>
+          <img width="108" height="64" alt="">
+          <time class="poster-date" >Festival dates</time>
         </div>
-        <h1 class="poster-title">Clockenflap</h1>
-        <p class="poster-heading" data-i18n="heading">2026 MUSIC LINEUP</p>
+        <h1 class="poster-title">Festival</h1>
+        <p class="poster-heading" data-i18n="heading">MUSIC LINEUP</p>
         <p class="touch-hint" data-i18n="touchHint">Hold a name to preview · Tap to explore</p>
-        <button id="plan-lineup" class="plan-lineup" type="button" aria-haspopup="dialog" data-i18n="planLineup">Pick artists & share</button>
+        <button data-module="wishlist" id="plan-lineup" class="plan-lineup" type="button" aria-haspopup="dialog" data-i18n="planLineup">Pick artists & share</button>
       </header>
       <div id="lineup" class="lineup" data-i18n-aria="lineupLabel" aria-label="Choose an artist to explore their music"></div>
-      <img class="poster-ground" src="./assets/poster/harbour.svg" width="1080" height="190" alt="">
+      <img class="poster-ground" width="1080" height="190" alt="">
     </div>
   </main>
 
@@ -53,23 +54,23 @@
       <div class="schedule-segment" role="group" aria-label="Select performances"><button id="schedule-all" type="button" aria-pressed="true"></button><button id="schedule-picked" type="button" aria-pressed="false"></button></div>
       <div class="schedule-segment" role="group" aria-label="Schedule layout"><button id="schedule-grid-mode" type="button" aria-pressed="true"></button><button id="schedule-list-mode" type="button" aria-pressed="false"></button></div>
       <button id="schedule-original" type="button" class="schedule-source"></button>
-      <button id="schedule-map" type="button" class="schedule-source" data-i18n="mapTab">Map</button>
+      <button data-module="map" id="schedule-map" type="button" class="schedule-source" data-i18n="mapTab">Map</button>
     </div>
     <p id="schedule-count" class="schedule-count" aria-live="polite"></p>
     <div id="schedule-warnings" class="schedule-warnings" aria-live="polite" hidden></div>
     <p id="schedule-grid-hint" class="schedule-grid-hint"></p>
     <div id="schedule-content"></div>
-    <section class="schedule-export-box" aria-labelledby="schedule-export-title">
+    <section data-module="share" class="schedule-export-box" aria-labelledby="schedule-export-title">
       <div><h2 id="schedule-export-title"></h2><p id="schedule-export-hint"></p></div>
       <div id="schedule-export-days" class="schedule-export-days"></div>
-      <label class="schedule-include-map"><input id="schedule-include-map" type="checkbox"><span data-i18n="includeMap">Include festival map</span></label>
+      <label data-module="map" class="schedule-include-map"><input id="schedule-include-map" type="checkbox"><span data-i18n="includeMap">Include festival map</span></label>
       <button id="schedule-export" type="button" class="export-wishlist"></button>
     </section>
     <footer class="schedule-footnotes"><p id="schedule-status"></p><button id="schedule-family" type="button" class="schedule-source"></button></footer>
   </section>
 
   <section id="map-panel" class="map-panel" aria-labelledby="map-heading" hidden>
-    <header class="schedule-header"><p>4–6 DEC 2026 · CENTRAL HARBOURFRONT</p><h1 id="map-heading" data-i18n="mapHeading">Find your way</h1><p data-i18n="mapHint">Official 2026 map · Zoom in, then scroll to explore.</p></header>
+    <header class="schedule-header"><p data-festival-map-meta></p><h1 id="map-heading" data-i18n="mapHeading">Find your way</h1><p data-i18n="mapHint">Official festival map · Zoom in, then scroll to explore.</p></header>
     <div class="map-toolbar">
       <div class="map-zoom" role="group" data-i18n-aria="mapZoom" aria-label="Map zoom">
         <button id="map-zoom-out" type="button" data-i18n-aria="zoomOut" aria-label="Zoom out">−</button>
@@ -80,16 +81,16 @@
       <button id="map-save" type="button" class="map-save" data-i18n="saveMap">Save map</button>
     </div>
     <div id="map-viewport" class="map-viewport" role="region" tabindex="0" data-i18n-aria="mapRegion" aria-label="Official festival map. Use arrow keys or scroll to move around.">
-      <img id="festival-map" src="./assets/map/official-2026-v6.jpg" width="2250" height="3011" loading="lazy" data-i18n-alt="mapAlt" alt="Official Clockenflap 2026 festival map with six stages, entrances, toilets, food and water stations.">
+      <img id="festival-map" width="2250" height="3011" loading="lazy" data-i18n-alt="mapAlt" alt="Official festival map.">
     </div>
     <p id="map-error" class="map-error" data-i18n="mapError" role="status" hidden>The map could not load. Please reload the page.</p>
     <details class="map-key"><summary data-i18n="mapKey">Map key</summary><dl id="map-key-list"></dl></details>
-    <p class="map-credit" data-i18n="mapCredit">Map © Clockenflap · Official website, checked 4 Dec 2026. Follow signs on site.</p>
+    <p id="map-credit" class="map-credit" data-i18n="mapCredit">Follow signs on site.</p>
   </section>
 
   <footer class="bottom-rail">
     <span data-i18n="creator">juju-w · Fan-made</span>
-    <button id="open-wishlist" type="button"><span data-i18n="wishlist">My wishlist</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span id="wish-count">0</span></button>
+    <button data-module="wishlist" id="open-wishlist" type="button"><span data-i18n="wishlist">My wishlist</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span id="wish-count">0</span></button>
   </footer>
 
   <aside id="hover-card" class="hover-card" aria-hidden="true" hidden>
@@ -104,7 +105,7 @@
   <div id="artist-layer" class="modal-layer" hidden>
     <button class="scrim" type="button" data-i18n-aria="closeArtist" aria-label="Close artist profile"></button>
     <section id="artist-dialog" class="artist-dialog" role="dialog" aria-modal="true" aria-labelledby="artist-name" tabindex="-1">
-      <header class="dialog-top"><span>CLOCKENFLAP 2026</span><div class="dialog-actions"><button id="back-to-wishlist" class="back-to-wishlist" type="button" data-i18n="backWishlist" hidden>Back to wishlist</button><nav class="language-nav" aria-label="Language / 语言"><button type="button" data-language="en" aria-pressed="true" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false" lang="zh-CN">中文</button></nav><button id="close-artist" class="close-button" type="button" data-i18n-aria="closeArtist" aria-label="Close artist profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></header>
+      <header class="dialog-top"><span data-festival-name>FESTIVAL</span><div class="dialog-actions"><button id="back-to-wishlist" class="back-to-wishlist" type="button" data-i18n="backWishlist" hidden>Back to wishlist</button><nav class="language-nav" aria-label="Language / 语言"><button type="button" data-language="en" aria-pressed="true" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false" lang="zh-CN">中文</button></nav><button id="close-artist" class="close-button" type="button" data-i18n-aria="closeArtist" aria-label="Close artist profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></header>
       <div class="artist-content">
         <div class="artist-profile">
           <button id="enlarge-portrait" class="portrait-button" type="button" data-i18n-aria="portrait" aria-label="Enlarge artist photo"><img id="artist-photo" alt=""></button>
@@ -146,7 +147,7 @@
   <div id="wishlist-layer" class="modal-layer" hidden>
     <button class="scrim wishlist-scrim" type="button" data-i18n-aria="closeWishlist" aria-label="Close wishlist"></button>
     <section id="wishlist-dialog" class="wishlist-dialog" role="dialog" aria-modal="true" aria-labelledby="wishlist-title" tabindex="-1">
-      <header><div><span class="wish-eyebrow">CLOCKENFLAP 2026</span><h2 id="wishlist-title" data-i18n="wishlist">My wishlist</h2></div><div class="dialog-actions"><nav class="language-nav" aria-label="Language / 语言"><button type="button" data-language="en" aria-pressed="true" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false" lang="zh-CN">中文</button></nav><button id="close-wishlist" class="close-button" type="button" data-i18n-aria="closeWishlist" aria-label="Close wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></header>
+      <header><div><span class="wish-eyebrow" data-festival-name>FESTIVAL</span><h2 id="wishlist-title" data-i18n="wishlist">My wishlist</h2></div><div class="dialog-actions"><nav class="language-nav" aria-label="Language / 语言"><button type="button" data-language="en" aria-pressed="true" lang="en">EN</button><span aria-hidden="true">/</span><button type="button" data-language="zh" aria-pressed="false" lang="zh-CN">中文</button></nav><button id="close-wishlist" class="close-button" type="button" data-i18n-aria="closeWishlist" aria-label="Close wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></header>
       <p id="wishlist-summary" class="wishlist-summary"></p>
       <div class="wishlist-modes" role="group" data-i18n-aria="planMode" aria-label="Choose list view">
         <button type="button" data-wish-mode="browse" aria-pressed="true" data-i18n="pickArtists">Pick artists</button>
@@ -164,12 +165,12 @@
             <label><input type="checkbox" value="6" checked><span data-i18n="sun">SUN</span></label>
           </div>
         </fieldset>
-        <div class="wishlist-actions"><button id="export-wishlist" class="export-wishlist" type="button" data-i18n="createLineupImage">Create share image</button></div>
+        <div data-module="share" class="wishlist-actions"><button id="export-wishlist" class="export-wishlist" type="button" data-i18n="createLineupImage">Create share image</button></div>
         <p class="wishlist-note" data-i18n="pending">Stages and set times to be announced</p>
       </footer>
     </section>
   </div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <script src="./data.js"></script><script src="./schedule-data.js"></script><script src="./schedule.js"></script><script src="./map.js"></script><script src="./share-image.js"></script><script src="./locales.js"></script><script src="./compat.js"></script><script src="./platform-web.js"></script><script src="./app.js"></script>
+  <script src="./festival-config.js"></script><script src="./festival.js"></script><script src="./data.js"></script><script src="./schedule-data.js"></script><script src="./schedule.js"></script><script src="./map.js"></script><script src="./share-image.js"></script><script src="./locales.js"></script><script src="./compat.js"></script><script src="./platform-web.js"></script><script src="./app.js"></script>
 </body>
 </html>

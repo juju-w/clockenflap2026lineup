@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const root=path.resolve(__dirname,'..'),context={window:{}};
 vm.createContext(context);
-for(const file of ['data.js','locales.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context);
+for(const file of ['festival-config.js','festival.js','data.js','locales.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),context);
 const data=context.window.LINEUP_DATA,locales=context.window.LINEUP_LOCALES,ids=new Set();
 const previews=data.previews||[],profiles=data.artists.concat(previews),days=['4','5','6'];
 assert(data.artists.every(a=>days.includes(a.officialDay)&&!a.previewDay),'Invalid official day');
@@ -52,3 +52,5 @@ assert(html.includes('juju-w')&&locales.en.creator.includes('juju-w')&&locales.z
 require("./check-hover.js");
 
 require("./check-schedule.js");
+
+require("./check-festival.js");

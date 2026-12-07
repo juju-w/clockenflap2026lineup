@@ -13,7 +13,7 @@ window.CF_PLATFORM = {
     return navigator.canShare({files: [new File([blob], filename, {type: 'image/png'})]});
   },
   shareFile: function(blob, filename) {
-    return navigator.share({files: [new File([blob], filename, {type: 'image/png'})], title: 'My Clockenflap 2026'});
+    return navigator.share({files: [new File([blob], filename, {type: 'image/png'})], title: window.FESTIVAL.name(document.documentElement.lang==='en'?'en':'zh')});
   },
   saveImage: async function(blob, filename) {
     var url = URL.createObjectURL(blob), link = document.createElement('a');
@@ -25,14 +25,14 @@ window.CF_PLATFORM = {
   canShare: function() { return typeof navigator.share === 'function'; },
   shareCard: async function() {
     if (typeof navigator.share !== 'function') throw new Error('Share is unavailable in this browser.');
-    await navigator.share({title: document.title, text: 'Clockenflap 2026 lineup', url: location.href});
+    await navigator.share({title: document.title, text: document.title, url: location.href});
   },
   shareImage: async function(dataUrl) {
     if (typeof navigator.share !== 'function') throw new Error('Share is unavailable in this browser.');
     var blob = await (await fetch(dataUrl)).blob();
-    var file = new File([blob], 'my-clockenflap-2026.png', {type: blob.type || 'image/png'});
+    var file = new File([blob], 'my-'+window.FESTIVAL.config.id+'.png', {type: blob.type || 'image/png'});
     if (navigator.canShare && navigator.canShare({files: [file]})) await navigator.share({files: [file], title: document.title});
-    else await navigator.share({title: document.title, text: 'My Clockenflap 2026 lineup', url: location.href});
+    else await navigator.share({title: document.title, text: document.title, url: location.href});
   }
 };
 
@@ -40,7 +40,7 @@ window.CF_PLATFORM = {
 (function(){
   var actions=document.querySelector('.rail-actions');if(!actions)return;
   var link=document.createElement('a');link.className='repository-link';
-  link.href='https://github.com/juju-w/clockenflap2026lineup';
+  if(!window.FESTIVAL.config.repository)return;link.href=window.FESTIVAL.config.repository;
   link.target='_blank';link.rel='noopener noreferrer';
   link.setAttribute('aria-label','GitHub');
   link.innerHTML='GitHub <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>';
